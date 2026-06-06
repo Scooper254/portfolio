@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bradley Okeyo — Administrative Virtual Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0e0e0e;
+      --paper: #f5f0e8;
+      --accent: #c8401e;
+      --muted: #7a6f63;
+      --line: #d4cfc6;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; font-size: 1.1rem; letter-spacing: .04em;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      padding: 6rem 4rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--line);
+    }
+    .hero-tag {
+      font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-desc {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 420px; margin-bottom: 3rem; line-height: 1.8;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: .85rem 2rem;
+      font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; transition: all .25s; cursor: pointer;
+      border: none; font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary {
+      background: var(--ink); color: var(--paper);
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+    .hero-right {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      align-items: flex-end; padding: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-numbers {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+      width: 100%; margin-top: auto;
+    }
+    .stat-box {
+      background: var(--white); padding: 2.5rem 2rem;
+      border: 1px solid var(--line);
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp .6s ease forwards;
+    }
+    .stat-box:nth-child(1) { animation-delay: .2s; }
+    .stat-box:nth-child(2) { animation-delay: .35s; }
+    .stat-box:nth-child(3) { animation-delay: .5s; }
+    .stat-box:nth-child(4) { animation-delay: .65s; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900;
+      color: var(--accent); line-height: 1;
+      margin-bottom: .4rem;
+    }
+    .stat-label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: .75rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+      border-top: 1px solid var(--line);
+    }
+    .about-body { font-size: 1rem; color: var(--muted); line-height: 1.9; }
+    .about-body p + p { margin-top: 1.2rem; }
+    .contact-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: .8rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: .8rem;
+      font-size: .9rem; color: var(--ink); text-decoration: none;
+    }
+    .contact-item:hover { color: var(--accent); }
+    .contact-icon {
+      width: 36px; height: 36px; border: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; flex-shrink: 0;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { border-top: 1px solid var(--line); }
+    .timeline { position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 140px; top: 0; bottom: 0;
+      width: 1px; background: var(--line);
+    }
+    .job {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 3rem; padding: 3rem 0;
+      border-bottom: 1px solid var(--line);
+      opacity: 0; transform: translateX(-20px);
+      transition: all .5s ease;
+    }
+    .job.visible { opacity: 1; transform: translateX(0); }
+    .job-date {
+      font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); padding-top: .3rem; text-align: right;
+      padding-right: 2rem;
+    }
+    .job-body { position: relative; padding-left: 2rem; }
+    .job-body::before {
+      content: ''; position: absolute; left: -4.5px; top: .5rem;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .job-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700; margin-bottom: .25rem;
+    }
+    .job-company {
+      font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .job-bullets { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .job-bullets li {
+      font-size: .92rem; color: var(--muted); padding-left: 1.2rem; position: relative;
+    }
+    .job-bullets li::before {
+      content: '—'; position: absolute; left: 0; color: var(--accent); font-size: .8rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { border-top: 1px solid var(--line); background: var(--ink); color: var(--paper); }
+    #skills .section-label { color: var(--accent); }
+    #skills .section-title { color: var(--paper); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2px;
+    }
+    .skill-card {
+      background: #1a1a1a; padding: 2rem 1.8rem;
+      border: 1px solid #2a2a2a;
+      transition: background .25s;
+      cursor: default;
+    }
+    .skill-card:hover { background: #222; border-color: var(--accent); }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+    .skill-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; margin-bottom: .5rem; color: var(--paper);
+    }
+    .skill-desc { font-size: .85rem; color: #7a7a7a; line-height: 1.6; }
+
+    /* ── EDUCATION ── */
+    #education { border-top: 1px solid var(--line); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .edu-card {
+      background: var(--white); padding: 3rem;
+      border: 1px solid var(--line);
+      transition: border-color .25s;
+    }
+    .edu-card:hover { border-color: var(--accent); }
+    .edu-year {
+      font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .8rem;
+    }
+    .edu-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem;
+    }
+    .edu-program { font-size: .9rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 3rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+    }
+    .footer-copy { font-size: .8rem; color: var(--muted); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left { opacity: 0; animation: fadeUp .8s ease .1s forwards; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 5rem 2rem 3rem; border-right: none; border-bottom: 1px solid var(--line); }
+      .hero-right { padding: 2rem; }
+      section { padding: 4rem 2rem; }
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      .timeline::before { left: 0; }
+      .job { grid-template-columns: 1fr; gap: .5rem; }
+      .job-date { text-align: left; padding-right: 0; padding-left: 1.5rem; }
+      .job-body { padding-left: 1.5rem; }
+      .edu-grid { grid-template-columns: 1fr; }
+      footer { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">B. Okeyo</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="mailto:bradleyokeyo5604@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Administrative Virtual Assistant</p>
+    <h1 class="hero-name">Bradley<br/><span>Okeyo</span></h1>
+    <p class="hero-desc">
+      Delivering executive-level support with precision — from inbox mastery and calendar orchestration to data management and research.
+    </p>
+    <div class="btn-group">
+      <a href="mailto:bradleyokeyo5604@gmail.com" class="btn btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-numbers">
+      <div class="stat-box">
+        <div class="stat-num">1200+</div>
+        <div class="stat-label">Data entries / month</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">200</div>
+        <div class="stat-label">Emails handled daily</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Response time reduction</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years remote experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">Organised.<br/>Reliable.<br/>Remote-ready.</h2>
+  </div>
+  <div>
+    <div class="about-body">
+      <p>
+        I'm an Administrative Virtual Assistant with a strong track record of keeping executives organised and operations running smoothly — entirely remotely. My background spans both high-volume data work and direct customer communication.
+      </p>
+      <p>
+        Whether it's managing a complex inbox, coordinating schedules, conducting deep-dive web research, or producing polished presentations, I bring meticulous attention to detail and a commitment to accuracy on every task.
+      </p>
+    </div>
+    <div class="contact-list">
+      <a href="mailto:bradleyokeyo5604@gmail.com" class="contact-item">
+        <div class="contact-icon">✉</div>
+        bradleyokeyo5604@gmail.com
+      </a>
+      <a href="tel:+254746613618" class="contact-item">
+        <div class="contact-icon">✆</div>
+        +254 746 613 618
+      </a>
+      <a href="https://www.linkedin.com/in/bradleyokeyo/" target="_blank" rel="noopener" class="contact-item">
+        <div class="contact-icon">in</div>
+        linkedin.com/in/bradleyokeyo
+      </a>
+      <span class="contact-item">
+        <div class="contact-icon">⌖</div>
+        Available Remotely — Worldwide
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+
+    <div class="job">
+      <div class="job-date">Aug 2024<br/>Present</div>
+      <div class="job-body">
+        <h3 class="job-title">Administrative Virtual Assistant</h3>
+        <p class="job-company">Cloudworkers — Remote</p>
+        <ul class="job-bullets">
+          <li>Provided high-level executive support including inbox management, calendar coordination, and presentation preparation.</li>
+          <li>Handled and organised over 1,200 data entries per month across multiple projects to ensure reliability and consistency.</li>
+          <li>Conducted comprehensive web research and data mining, compiling targeted information to support key decision-making processes.</li>
+          <li>Managed an average of 200 emails daily, prioritising and responding with a 62% client satisfaction rate.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Aug 2023<br/>Jul 2024</div>
+      <div class="job-body">
+        <h3 class="job-title">Customer Support Representative</h3>
+        <p class="job-company">Sendwave — Remote</p>
+        <ul class="job-bullets">
+          <li>Assisted customers via phone and chat, reducing average response time by 30%.</li>
+          <li>Documented and tracked issues, improving resolution efficiency by 25%.</li>
+          <li>Conducted follow-ups to ensure customer satisfaction, contributing to a 20% increase in repeat business.</li>
+          <li>Delivered consistently exceptional service that built long-term customer loyalty.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">Core Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📬</div>
+      <div class="skill-name">Inbox Management</div>
+      <div class="skill-desc">Triaging and responding to high-volume email flows, keeping executives at inbox zero.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📅</div>
+      <div class="skill-name">Calendar Management</div>
+      <div class="skill-desc">Scheduling, rescheduling, and coordinating across time zones without conflicts.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Data Entry & Management</div>
+      <div class="skill-desc">Accurate entry and organisation of large data sets across multiple platforms and projects.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Web Research & Data Mining</div>
+      <div class="skill-desc">Gathering and synthesising targeted information to support strategic decision-making.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗂️</div>
+      <div class="skill-name">Organisation & Prioritisation</div>
+      <div class="skill-desc">Keeping multiple projects on track with structured systems and clear priorities.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💬</div>
+      <div class="skill-name">Communication</div>
+      <div class="skill-desc">Clear, professional written and verbal communication tailored to any audience or channel.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">Attention to Detail</div>
+      <div class="skill-desc">Meticulous review of all work to maintain accuracy and uphold quality standards.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⏱️</div>
+      <div class="skill-name">Time Management</div>
+      <div class="skill-desc">Meeting deadlines reliably even across multiple concurrent high-priority tasks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">University</div>
+      <div class="edu-school">KCA University</div>
+      <div class="edu-program">Computer Networking & Computer Proficiency</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Certification — Sep 2024</div>
+      <div class="edu-school">ALX Africa</div>
+      <div class="edu-program">Virtual Assistant Training Programme</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Bradley Okeyo</span>
+  <span class="footer-copy">Administrative Virtual Assistant · Available Remotely</span>
+  <a href="mailto:bradleyokeyo5604@gmail.com" class="btn btn-primary" style="font-size:.78rem; padding:.6rem 1.4rem;">Hire Me</a>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in for timeline jobs
+  const jobs = document.querySelectorAll('.job');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  jobs.forEach(j => observer.observe(j));
+</script>
+</body>
+</html>
